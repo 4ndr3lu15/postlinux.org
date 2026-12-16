@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en" data-paper="iris" data-family="waves" data-motion="fluid">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Not found · Post Linux</title>
+  <meta name="description" content="Monolito as an operating system: a stick you put in a computer, and the computer becomes Monolito.">
+  <meta name="generator" content="Bureau (Monolito)">
+  <meta property="og:title" content="Not found · Post Linux">
+  <meta property="og:description" content="Monolito as an operating system: a stick you put in a computer, and the computer becomes Monolito.">
+  
+  <script>
+    (() => {
+      const r = document.documentElement;
+      const valid = ["guava", "porcelain", "iris", "obsidian", "solar-spray", "neon-concrete", "vellum-cream", "slate-chalk"];
+      const fam = {
+        guava: "waves", porcelain: "waves", iris: "waves", obsidian: "waves",
+        "solar-spray": "graffiti", "neon-concrete": "graffiti",
+        "vellum-cream": "paper", "slate-chalk": "paper"
+      };
+      let p = "";
+      try { p = localStorage.getItem("postlinux-paper") || ""; } catch (e) {}
+      if (!valid.includes(p)) p = matchMedia("(prefers-color-scheme: light)").matches ? "guava" : "iris";
+      r.dataset.paper = p;
+      r.dataset.family = fam[p] || "waves";
+      let m = "";
+      try { m = localStorage.getItem("postlinux-motion") || ""; } catch (e) {}
+      if (!["fluid", "reduced", "still"].includes(m)) {
+        m = matchMedia("(prefers-reduced-motion: reduce)").matches ? "still" : "fluid";
+      }
+      r.dataset.motion = m;
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,400;6..72,500;6..72,600&family=Red+Hat+Display:wght@400;500;600;700&family=Reddit+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&family=Syne:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="/style.css?v=998463f70a">
+  <script type="module" src="/assets/postlinux.js?v=2603375647"></script>
+</head>
+<body class="pages page-404">
+  <div class="papers-bg" aria-hidden="true">
+    <img class="paper-layer" data-for="guava" src="/assets/papers/guava.svg" alt="">
+    <img class="paper-layer" data-for="porcelain" src="/assets/papers/porcelain.svg" alt="">
+    <img class="paper-layer" data-for="iris" src="/assets/papers/iris.svg" alt="">
+    <img class="paper-layer" data-for="obsidian" src="/assets/papers/obsidian.svg" alt="">
+    <img class="paper-layer" data-for="solar-spray" src="/assets/papers/solar-spray.webp" alt="">
+    <img class="paper-layer" data-for="neon-concrete" src="/assets/papers/neon-concrete.webp" alt="">
+    <img class="paper-layer" data-for="vellum-cream" src="/assets/papers/vellum-cream.webp" alt="">
+    <img class="paper-layer" data-for="slate-chalk" src="/assets/papers/slate-chalk.webp" alt="">
+    <canvas class="waves-canvas" data-waves-canvas></canvas>
+    <div class="papers-luminance"></div>
+  </div>
+
+  <header class="topbar">
+    <a class="identity" href="/" aria-label="Post Linux OS">
+      <svg class="mark" viewBox="0 0 21 21" fill="none" aria-hidden="true">
+        <path d="M2.625 10.5L8.75 4.375H12.25L6.125 10.5L12.25 16.625H8.75L2.625 10.5ZM9.625 10.5L15.75 4.375H18.375L12.25 10.5L18.375 16.625H15.75L9.625 10.5Z" fill="currentColor"/>
+      </svg>
+      <span>POST LINUX OS</span>
+    </a>
+    <nav class="paper-bar" aria-label="Shell themes" role="radiogroup">
+      <span class="bar-active-name" data-active-theme-name>Electric Iris</span>
+      <button type="button" role="radio" data-pick-paper="guava" aria-checked="false" title="Guava (Waves)"><i class="dot dot-guava"></i></button>
+      <button type="button" role="radio" data-pick-paper="porcelain" aria-checked="false" title="Porcelain (Waves)"><i class="dot dot-porcelain"></i></button>
+      <button type="button" role="radio" data-pick-paper="iris" aria-checked="false" title="Electric Iris (Waves)"><i class="dot dot-iris"></i></button>
+      <button type="button" role="radio" data-pick-paper="obsidian" aria-checked="false" title="Obsidian (Waves)"><i class="dot dot-obsidian"></i></button>
+      <span class="bar-sep" aria-hidden="true"></span>
+      <button type="button" role="radio" data-pick-paper="solar-spray" aria-checked="false" title="Solar Spray (Graffiti)"><i class="dot dot-solar-spray"></i></button>
+      <button type="button" role="radio" data-pick-paper="neon-concrete" aria-checked="false" title="Neon Concrete (Graffiti)"><i class="dot dot-neon-concrete"></i></button>
+      <span class="bar-sep" aria-hidden="true"></span>
+      <button type="button" role="radio" data-pick-paper="vellum-cream" aria-checked="false" title="Vellum Cream (Math Paper)"><i class="dot dot-vellum-cream"></i></button>
+      <button type="button" role="radio" data-pick-paper="slate-chalk" aria-checked="false" title="Slate Chalk (Math Paper)"><i class="dot dot-slate-chalk"></i></button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+  <p class="hero-kicker">404</p>
+  <h1>Nothing here</h1>
+  <p class="hero-lead">This page does not exist on Post Linux.</p>
+  <div class="hairline" aria-hidden="true"></div>
+  <div class="hero-actions">
+    <a class="glow-action" href="/">Back to Post Linux</a>
+  </div>
+</section>
+  </main>
+
+  <footer class="foot">
+    <div class="hairline" aria-hidden="true"></div>
+    <div class="foot-row">
+      <span class="foot-id">
+        <svg class="mark" viewBox="0 0 21 21" fill="none" aria-hidden="true">
+          <path d="M2.625 10.5L8.75 4.375H12.25L6.125 10.5L12.25 16.625H8.75L2.625 10.5ZM9.625 10.5L15.75 4.375H18.375L12.25 10.5L18.375 16.625H15.75L9.625 10.5Z" fill="currentColor"/>
+        </svg>
+        <span>POST LINUX OS · COMING SOON</span>
+      </span>
+      <nav class="foot-links">
+        <a href="https://postlinux.online" target="_blank" rel="noopener noreferrer">postlinux.online</a>
+        <a href="https://postlinux.com" target="_blank" rel="noopener noreferrer">postlinux.com</a>
+        <a href="https://monolito.dev" target="_blank" rel="noopener noreferrer">monolito.dev</a>
+        <a href="https://andreluis.link" target="_blank" rel="noopener noreferrer">andreluis.link</a>
+        <a href="https://cachopa.blog" target="_blank" rel="noopener noreferrer">cachopa.blog</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
