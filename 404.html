@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Post Linux</title>
+<link rel="icon" href="/favicon.svg">
+<style>
+  :root { --paper: #eaf0f9; --ink: #1c2340; --second: #56607e; --line: #1f35b5; --wave: #9fb0d4; --bad: #a3261d; }
+  @media (prefers-color-scheme: dark) { :root { --paper: #0c0f17; --ink: #edf0f8; --second: #9aa4bd; --line: #9db2ff; --wave: #3a4668; --bad: #ff9d90; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 1.5rem; background: var(--paper); color: var(--ink);
+    font: 400 1rem/1.5 Commissioner, system-ui, -apple-system, "Segoe UI", sans-serif; overflow: hidden; }
+  svg.sea { position: fixed; inset: auto 0 0; width: 100%; height: 62%; z-index: -1; }
+  main { width: min(100%, 21rem); }
+  h1 { margin: 0 0 2rem; font-weight: 600; font-size: 1.9rem; letter-spacing: -.02em; }
+  label { display: block; font-size: .85rem; color: var(--second); }
+  .line { display: flex; align-items: center; border-bottom: 2px solid var(--line); }
+  input { flex: 1; min-width: 0; padding: .6rem 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: 1.15rem; }
+  .line:focus-within { border-image: linear-gradient(90deg, var(--line), color-mix(in srgb, var(--line) 30%, transparent)) 1; }
+  button { width: 2.75rem; height: 2.75rem; border: 0; background: none; color: var(--line); cursor: pointer; border-radius: 50%; }
+  button:focus-visible { outline: 2px solid var(--line); }
+  button:disabled { opacity: .45; cursor: progress; }
+  p { min-height: 3em; margin: .8rem 0 0; font-size: .9rem; color: var(--bad); }
+</style>
+</head>
+<body>
+<svg class="sea" viewBox="0 0 1200 500" preserveAspectRatio="none" fill="none" stroke="var(--wave)" stroke-width="1.5" aria-hidden="true">
+  <path vector-effect="non-scaling-stroke" d="M0 210C260 330 480 260 700 130S1040 10 1200 0"/>
+  <path vector-effect="non-scaling-stroke" d="M0 300C300 380 520 330 740 200S1060 80 1200 90"/>
+  <path vector-effect="non-scaling-stroke" d="M0 350C280 450 560 400 780 280S1080 170 1200 180"/>
+  <path vector-effect="non-scaling-stroke" d="M0 420C300 480 600 460 820 360S1100 270 1200 280"/>
+</svg>
+<main>
+  <h1>Post Linux</h1>
+  <form>
+    <label for="word">Password</label>
+    <div class="line">
+      <input id="word" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" required autofocus>
+      <button aria-label="Open"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+    <p role="alert"></p>
+  </form>
+</main>
+<script>
+const say = (words) => { document.querySelector("p").textContent = words; };
+const bytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
+const button = document.querySelector("button"), input = document.querySelector("input");
+
+const put = (key) => new Promise((yes, no) => {
+  const r = indexedDB.open("gate", 1);
+  r.onupgradeneeded = () => r.result.createObjectStore("keys");
+  r.onerror = () => no(r.error);
+  r.onsuccess = () => {
+    const t = r.result.transaction("keys", "readwrite");
+    if (key) t.objectStore("keys").put(key, "key"); else t.objectStore("keys").delete("key");
+    t.oncomplete = () => { r.result.close(); yes(); };
+    t.onerror = () => no(t.error);
+  };
+});
+async function worker() {
+  await navigator.serviceWorker.register("/sw.js");
+  return (await navigator.serviceWorker.ready).active;
+}
+const opens = async () => {
+  const to = await worker(), line = new MessageChannel();
+  return new Promise((yes) => { line.port1.onmessage = (e) => yes(e.data); to.postMessage("read", [line.port2]); setTimeout(() => yes(false), 15000); });
+};
+const enter = () => {
+  // Once a minute at most: a browser that can't keep the worker must not go round for ever.
+  const last = Number(sessionStorage.getItem("entered") ?? 0);
+  if (Date.now() - last < 20000) return say("This browser didn’t let the page open. Try a normal window, not a private one.");
+  sessionStorage.setItem("entered", String(Date.now()));
+  location.reload();
+};
+
+if (!isSecureContext || !crypto.subtle) say("This page needs https.");
+else if (!("serviceWorker" in navigator)) say("This browser keeps service workers off, as private windows do. Open the page in a normal window.");
+else opens().then((yes) => { if (yes) enter(); }).catch(() => {});
+
+document.querySelector("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  button.disabled = true;
+  say("");
+  try {
+    const base = await crypto.subtle.importKey("raw", new TextEncoder().encode(input.value.trim().normalize("NFKC")), "PBKDF2", false, ["deriveKey"]);
+    const key = await crypto.subtle.deriveKey({ name: "PBKDF2", salt: bytes("OSuyJzY5ps2ixrjDGISeIA=="), iterations: 600000, hash: "SHA-256" }, base,
+      { name: "AES-GCM", length: 256 }, false, ["decrypt"]);
+    await put(key);
+    if (await opens()) { sessionStorage.removeItem("entered"); enter(); return; }
+    await put(null);
+    say("That isn’t it.");
+    input.select();
+  } catch (error) {
+    say(`It couldn’t open: ${error.message}`);
+  }
+  button.disabled = false;
+});
+</script>
+</body>
+</html>
