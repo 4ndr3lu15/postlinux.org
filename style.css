@@ -1,0 +1,165 @@
+/* Post Linux presentation: Shell's real living paper shader behind one calm, editorial sheet. */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; min-height: 100svh; display: flex; flex-direction: column;
+  background: var(--paper); transition: background .7s, color .7s;
+  -webkit-font-smoothing: antialiased; position: relative;
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 3px; }
+
+/* Shell's living WebGL paper pinned behind the entire presentation */
+.paper {
+  position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0;
+  opacity: 0; transition: opacity 1s ease; pointer-events: none;
+}
+.paper.alive { opacity: 1; }
+
+.top, main, .foot { position: relative; z-index: 1; }
+
+/* Minimal top bar: words and obelisk mark, no box */
+.top {
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: 26px 0 18px;
+}
+.mark {
+  display: inline-flex; align-items: center; gap: 9px;
+  font: 600 17px/1 var(--display); letter-spacing: -.015em; text-decoration: none;
+}
+.mark svg {
+  width: 21px; height: 21px; margin-left: -4px;
+  fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round;
+}
+.top nav { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 15.5px; }
+.top nav a {
+  text-decoration: none; padding-bottom: 3px;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat;
+  transition: background-size .35s, color .35s;
+}
+.top nav a:hover, .top nav a:focus-visible { background-size: 100% 1.5px; color: var(--accent); }
+
+/* Opening hero floats straight over the bare living paper */
+.hero {
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: calc(100svh - 76px); padding: clamp(44px, 9vh, 108px) 0 clamp(32px, 5vh, 56px);
+}
+.hero-copy { max-width: 56rem; }
+.hero-kicker {
+  margin: 0 0 22px; font: 500 12px/1.2 var(--mono); letter-spacing: .16em;
+  text-transform: uppercase; color: var(--dim);
+}
+.hero h1 {
+  margin: 0; max-width: 15ch;
+  font: 550 clamp(40px, 6.4vw, 82px)/1.02 var(--display);
+  letter-spacing: -.036em; text-wrap: balance;
+}
+.hero-quote {
+  margin: 28px 0 0; max-width: 34em;
+  font: 400 clamp(18px, 1.8vw, 22px)/1.5 var(--text); color: var(--ink); opacity: .92;
+}
+.hero-actions {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px 32px;
+  margin-top: 34px; font-size: 18px;
+}
+.hero-actions .primary {
+  font-weight: 600; color: var(--accent);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
+  padding-bottom: 4px; text-decoration: none; transition: opacity .25s;
+}
+.hero-actions .primary:hover { opacity: .78; }
+
+.hero-dock {
+  margin-top: 48px; padding-top: 18px;
+  border-top: 1px solid color-mix(in srgb, var(--hair) 72%, transparent);
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px 28px;
+}
+.hero-dock .small-caps { color: var(--dim); font-size: 11px; }
+.hero-themes { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.hero-themes button {
+  border: 0; background: transparent; color: inherit; cursor: pointer;
+  padding: 3px 0 4px; font: 500 14.5px/1.4 var(--text);
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%; background-repeat: no-repeat; background-size: 0 1.5px;
+  transition: background-size .3s, color .3s;
+}
+.hero-themes button:hover, .hero-themes button:focus-visible { background-size: 100% 1.5px; }
+.hero-themes button[aria-pressed="true"] { color: var(--accent); background-size: 20px 2px; }
+
+/* The reading veil: translucent paper so Shell's shader breathes softly behind crisp ink */
+.folio {
+  position: relative;
+  margin-inline: calc(max(20px, calc(50vw - 590px)) * -1);
+  padding: 20px max(20px, calc(50vw - 590px)) 96px;
+  background: color-mix(in srgb, var(--paper) 84%, transparent);
+  backdrop-filter: blur(22px) saturate(1.15);
+  -webkit-backdrop-filter: blur(22px) saturate(1.15);
+  border-top: 1px solid color-mix(in srgb, var(--hair) 68%, transparent);
+  transition: background .7s, border-color .7s;
+}
+.folio section { padding-top: 84px; }
+.folio section:first-child { padding-top: 64px; }
+.folio section + section { border-top: 1px solid color-mix(in srgb, var(--hair) 45%, transparent); margin-top: 72px; }
+.folio figure img { box-shadow: 0 22px 54px rgba(0, 0, 0, .14); }
+.folio .say strong { font-weight: 600; }
+.folio code { font: .9em var(--mono); }
+
+/* Download rows: hairline separated, words and direct links, no heavy boxes */
+.downloads { list-style: none; margin: 28px 0 0; padding: 0; }
+.downloads li {
+  display: grid; grid-template-columns: 110px minmax(0, 1fr) auto;
+  align-items: baseline; gap: 8px 24px;
+  padding: 18px 0; border-top: 1px solid var(--hair);
+}
+.downloads li:last-child { border-bottom: 1px solid var(--hair); }
+.downloads .os { font: 600 17px/1.3 var(--display); color: var(--ink); }
+.downloads .how { font-size: 15.5px; color: var(--dim); }
+.downloads .how code { color: var(--ink); }
+.downloads a.get {
+  font: 600 15.5px/1.4 var(--text); color: var(--accent); text-decoration: none;
+  padding-bottom: 3px; white-space: nowrap;
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
+}
+.downloads a.get:hover { opacity: .76; }
+.folio .say .dl-note { margin-top: 20px; font-size: 15px; color: var(--dim); }
+.dl-note .sum { overflow-wrap: anywhere; }   /* a checksum is one long word */
+
+/* Diary entries moved from postlinux.com */
+.diary { list-style: none; margin: 0; padding: 0; }
+.diary li {
+  display: grid; grid-template-columns: 148px minmax(0, 1fr); gap: 4px 24px;
+  padding: 13px 0; border-bottom: 1px solid color-mix(in srgb, var(--hair) 65%, transparent);
+}
+.diary li:first-child { padding-top: 0; }
+.diary li:last-child { border-bottom: 0; }
+.diary time { font: 400 13.5px/1.6 var(--mono); color: var(--dim); }
+.diary span { font-size: 16.5px; line-height: 1.55; }
+
+.foot {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 24px;
+  padding: 20px 0 34px; font: 400 12.5px/1.5 var(--mono); color: var(--dim);
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  margin-inline: calc(max(20px, calc(50vw - 590px)) * -1);
+  padding-inline: max(20px, calc(50vw - 590px));
+  border-top: 1px solid color-mix(in srgb, var(--hair) 55%, transparent);
+}
+
+/* Fallback plain pages (404) */
+main > h1 {
+  margin: clamp(56px, 10vh, 104px) 0 28px; max-width: 14em;
+  font: 550 clamp(36px, 5.6vw, 68px)/1.04 var(--display); letter-spacing: -.032em;
+}
+main > p { margin: 0 0 1.1em; }
+
+@media (max-width: 760px) {
+  .top { padding-top: 20px; }
+  .hero { min-height: auto; padding: 36px 0 36px; }
+  .folio { padding-bottom: 68px; }
+  .folio section { padding-top: 56px; }
+  .folio section + section { margin-top: 52px; }
+  .downloads li { grid-template-columns: 1fr; gap: 6px; }
+  .diary li { grid-template-columns: 1fr; gap: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  body, .paper, .folio, .top nav a, .hero-themes button { transition: none; }
+}
