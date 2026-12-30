@@ -1,0 +1,45 @@
+/* What lies on a sheet: a claim in the display face, places as words in the left margin, pictures with no frame,
+   choices as words with a short line under the one in hand. The colours are the paper's (papers.css). */
+.sheet { padding-inline: max(20px, calc(50vw - 590px)); color: var(--ink); font: 400 18px/1.6 var(--text); }
+.sheet, .sheet .small-caps { transition: color .7s; }
+.sheet p, .sheet .say p { margin: 0; color: inherit; max-width: 35em; }
+.sheet a { color: inherit; }
+
+.sheet section { display: grid; grid-template-columns: 190px minmax(0, 1fr); column-gap: 32px; row-gap: 34px; padding: 84px 0 0; }
+.sheet section > .small-caps { padding-top: 7px; color: var(--dim); }
+.sheet .say { font-size: clamp(18px, 1.55vw, 20px); }
+.sheet .say p + p { margin-top: .8em; }
+.sheet .lead { display: block; padding-top: clamp(70px, 11vh, 120px); }
+.sheet .lead :is(h1, h2) { margin: 0; max-width: 17em; font: 550 clamp(34px, 5.2vw, 66px)/1.06 var(--display); letter-spacing: -.032em; text-wrap: balance; }
+.sheet .lead p { margin: 30px 0 0; max-width: 33em; font-size: clamp(18px, 1.7vw, 21px); }
+
+.wear { display: grid; grid-template-columns: repeat(2, max-content); gap: 14px 44px; margin-top: 26px; }
+.wear > div { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; }
+.wear .small-caps { flex-basis: 100%; font-size: 10.5px; }
+.wear button { border: 0; background-color: transparent; padding: 3px 0 4px; font: 500 16px/1.4 var(--text); cursor: pointer; background-size: 0 2px, 0 0; }
+.wear button:hover, .wear button:focus-visible { background-size: 100% 1.5px, 0 0; }
+.wear button[aria-pressed="true"] { color: var(--accent); background-size: 22px 2px, 0 0; }
+
+/* a picture lies on the paper with no frame; a phone gets one taken at a phone's shape */
+.sheet figure { grid-column: 1 / -1; margin: 0; position: relative; aspect-ratio: 16 / 10; }
+.sheet figure img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 0 0; border-radius: 11px; }
+.sheet figure picture { position: absolute; inset: 0; transition: opacity .6s; }
+.sheet figure picture.coming { opacity: 0; }
+
+.around { list-style: none; margin: 0; padding: 0; }
+.around li { padding: 10px 0 11px; border-bottom: 1px solid var(--hair); color: var(--dim); }
+.around li:first-child { padding-top: 0; }
+.around li:last-child { border: 0; }
+.around a { display: inline-block; min-width: 9.2em; color: var(--ink); font-weight: 600; background-size: 0 1.5px, 0 0; padding-bottom: 1px; }
+.around a:hover, .around a:focus-visible { background-size: 100% 1.5px, 0 0; }
+
+@media (max-width: 760px) {
+  .sheet { font-size: 17px; }
+  .sheet section { display: block; padding-top: 68px; }
+  .sheet section > .small-caps { margin-bottom: 12px; padding: 0; }
+  .sheet .lead { padding-top: 56px; }
+  .sheet figure { margin: 28px 0 0; aspect-ratio: 4 / 5; }
+  .wear { grid-template-columns: 1fr; gap: 16px; }
+  .around a { min-width: 0; display: block; width: fit-content; }
+}
+@media (prefers-reduced-motion: reduce) { .sheet, .sheet figure picture { transition: none; } }

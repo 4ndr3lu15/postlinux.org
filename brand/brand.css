@@ -1,0 +1,27 @@
+/* The brand every site wears, from Shell (palette.rs, the Summer themes): its type, its colours by day
+   (Maresia) and by night (Vaga-lume). A site says its own colours by setting these variables again in its style.css. */
+@font-face { font-family: "Bricolage Grotesque"; src: url("BricolageGrotesque.woff2") format("woff2"); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: "Figtree"; src: url("Figtree.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+@font-face { font-family: "Reddit Mono"; src: url("RedditMono.woff2") format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("Inter-cyrillic.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+0400-04FF, U+2116; }
+
+:root {
+  --display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --text: "Figtree", "Inter", system-ui, sans-serif;
+  --mono: "Reddit Mono", "Inter", ui-monospace, monospace;
+  --paper: #f2faf7; --ink: #0a323e; --dim: #4a6f7b; --hair: #b3d3d0; --accent: #006a7a; --gold: #7d5c14;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #0a1614; --ink: #eef6e8; --dim: #94a99c; --hair: #2c4740; --accent: #d5f06a; --gold: #e0c97f; color-scheme: dark; }
+}
+
+/* one manner for a sheet's small things: words on a hair line, drawn full under the one in hand */
+.word { color: inherit; text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat, linear-gradient(var(--hair), var(--hair)) 0 100% / 100% 1px no-repeat; transition: background-size .35s cubic-bezier(.2, .8, .2, 1); padding-bottom: 3px; }
+.word:hover, .word:focus-visible, .word[aria-current] { background-size: 100% 1.5px, 100% 1px; }
+.word:focus-visible { outline: none; }
+.small-caps { font: 500 11.5px/1.4 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--dim); }
+@media (prefers-reduced-motion: reduce) { .word { transition: none; } }
+
+/* Said to whoever listens to the page, not drawn: a heading the page's look leaves out */
+.unseen { position: absolute; width: 1px; height: 1px; margin: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
