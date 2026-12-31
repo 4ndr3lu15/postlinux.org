@@ -1,0 +1,13 @@
+/* Shell's themes as papers: [data-paper="iris"] wears Iris. Made by Bureau's tools/papers.py; don't edit. */
+[data-paper="guava"] { --paper: #fff3ea; --ink: #3c132f; --dim: #7c4a62; --hair: #e6b9ab; --accent: #a82d47; --gold: #7d4a0c; color-scheme: light; }
+[data-paper="porcelain"] { --paper: #f5f8fc; --ink: #192338; --dim: #5b6b84; --hair: #c5cfdd; --accent: #1e30b2; --gold: #7f5f1c; color-scheme: light; }
+[data-paper="iris"] { --paper: #1d1559; --ink: #f8f5ff; --dim: #bdb8ea; --hair: #4a3da6; --accent: #bcc2ff; --gold: #f2c879; color-scheme: dark; }
+[data-paper="obsidian"] { --paper: #0b0d14; --ink: #f2f4ff; --dim: #9ba2b9; --hair: #2b3044; --accent: #bdc5eb; --gold: #e2c07d; color-scheme: dark; }
+[data-paper="maresia"] { --paper: #f2faf7; --ink: #0a323e; --dim: #4a6f7b; --hair: #b3d3d0; --accent: #006a7a; --gold: #7d5c14; color-scheme: light; }
+[data-paper="caju"] { --paper: #fff6ea; --ink: #3a1608; --dim: #7d5743; --hair: #e8c7a8; --accent: #b23a1e; --gold: #84510a; color-scheme: light; }
+[data-paper="pitanga"] { --paper: #1a0b10; --ink: #fff0ea; --dim: #b59a94; --hair: #56303a; --accent: #ff9a80; --gold: #f0c27c; color-scheme: dark; }
+[data-paper="vaga-lume"] { --paper: #0a1614; --ink: #eef6e8; --dim: #94a99c; --hair: #2c4740; --accent: #d5f06a; --gold: #e0c97f; color-scheme: dark; }
+[data-paper="solar-spray"] { --paper: #fff7ee; --ink: #1a1614; --dim: #6e625a; --hair: #d6c7ba; --accent: #1b3bff; --gold: #7a5406; color-scheme: light; }
+[data-paper="neon-concrete"] { --paper: #121318; --ink: #f4f5f7; --dim: #9a9eac; --hair: #3e4252; --accent: #c6ff00; --gold: #f2c14e; color-scheme: dark; }
+[data-paper="vellum-cream"] { --paper: #faf6ee; --ink: #1d1b18; --dim: #6f665a; --hair: #d6ccb8; --accent: #1b3b6f; --gold: #8a5d0d; color-scheme: light; }
+[data-paper="slate-chalk"] { --paper: #14191f; --ink: #edebe4; --dim: #9d9a91; --hair: #39424e; --accent: #e8b86d; --gold: #e8b86d; color-scheme: dark; }
